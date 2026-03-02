@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { ProductGrid } from '@/components/products/ProductGrid';
-import { Product } from '@/types/product';
-import { API_ENDPOINTS } from '@/lib/constants';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ProductGrid } from "@/components/products/ProductGrid";
+import { Product } from "@/types/product";
+import { API_ENDPOINTS } from "@/lib/constants";
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -18,12 +18,12 @@ export default function HomePage() {
     try {
       const response = await fetch(API_ENDPOINTS.PRODUCTS);
       if (!response.ok) {
-        throw new Error('Failed to fetch products');
+        throw new Error("Failed to fetch products");
       }
       const data = await response.json();
-      setProducts(data || []);
+      setProducts(data.payload || []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : "An error occurred");
       setProducts([]);
     } finally {
       setIsLoading(false);
